@@ -2,7 +2,7 @@
 // @name         hcker.news
 // @namespace    hcker.news/userscripts
 // @version      2.0
-// @description  Redirect news.ycombinator.com to hcker.news (item links open the whole thread via ?item=) and seed hcker.news settings: Hckr layout, default font, Timeline Top 200, min votes/comments 25/25, tightest spacing, hidden hide/slop/reply, no unread highlight, no sticky comments, no minimap, Light / Material Dark palettes.
+// @description  Redirect news.ycombinator.com to hcker.news (item links open the whole thread via ?item=) and seed hcker.news settings: Classic layout, default font, Timeline Top 200, sort by comments descending, min votes/comments 50/50, tightest spacing, hidden hide/slop/reply, no unread highlight, no sticky comments, no minimap, Light / Material Dark palettes.
 // @match        https://news.ycombinator.com/*
 // @match        https://www.news.ycombinator.com/*
 // @match        https://hcker.news/*
@@ -22,15 +22,15 @@
   const GOTO_PATHS = new Set(["/item", "/context", "/reply"]);
 
   // Keys hcker.news validates in hckernews_settings; missing keys are filled once.
-  // Slugs: fontFamily "classic" is Classic (Verdana), layout "hckr" is the Hckr style.
+  // Slugs: fontFamily "classic" is Classic (Verdana), layout "classic" is Classic style, sortOrder "descendants" is Comments (descending).
   const DEFAULT_SETTINGS = {
-    layout: "hckr",
+    layout: "classic",
     fontFamily: "classic",
     viewMode: "timeline",
     timelineFilter: "top200",
-    sortOrder: "time",
-    minVotes: 25,
-    minComments: 25,
+    sortOrder: "descendants",
+    minVotes: 50,
+    minComments: 50,
     storySpacing: 2,
     commentSpacing: 3,
     enableStickyComments: false,
